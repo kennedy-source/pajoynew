@@ -44,6 +44,11 @@ export function setAuthTokenGetter(getter: AuthTokenGetter | null): void {
   _authTokenGetter = getter;
 }
 
+// Automatically configure token getter from localStorage
+if (typeof window !== "undefined") {
+  setAuthTokenGetter(() => localStorage.getItem("pajoy_token"));
+}
+
 function isRequest(input: RequestInfo | URL): input is Request {
   return typeof Request !== "undefined" && input instanceof Request;
 }

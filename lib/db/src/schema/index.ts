@@ -1,20 +1,17 @@
-// Export your models here. Add one export per file
-// export * from "./posts";
-//
-// Each model/table should ideally be split into different files.
-// Each model/table should define a Drizzle table, insert schema, and types:
-//
-//   import { pgTable, text, serial } from "drizzle-orm/pg-core";
-//   import { createInsertSchema } from "drizzle-zod";
-//   import { z } from "zod/v4";
-//
-//   export const postsTable = pgTable("posts", {
-//     id: serial("id").primaryKey(),
-//     title: text("title").notNull(),
-//   });
-//
-//   export const insertPostSchema = createInsertSchema(postsTable).omit({ id: true });
-//   export type InsertPost = z.infer<typeof insertPostSchema>;
-//   export type Post = typeof postsTable.$inferSelect;
-
-export {}
+export * from "./users";
+export * from "./customers";
+export * from "./suppliers";
+export * from "./categories";
+export * from "./products";
+export * from "./stock";
+export * from "./sales";
+export * from "./payments";
+export * from "./quotations";
+export * from "./invoices";
+export * from "./embroidery";
+export * from "./printing";
+export * from "./production";
+export * from "./expenses";
+export * from "./ai_scans";
+export * from "./audit_logs";
+export * from "./settings";

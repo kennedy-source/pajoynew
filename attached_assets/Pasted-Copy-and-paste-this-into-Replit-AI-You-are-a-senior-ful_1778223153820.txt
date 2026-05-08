@@ -1,0 +1,932 @@
+Copy and paste this into Replit AI:
+
+You are a senior full-stack software engineer, cybersecurity architect, UI/UX designer, database architect, and AI automation engineer.
+
+Build a complete advanced business management system for my company called:
+
+PAJOY APPAREL & BRANDING
+
+Business type:
+We sell and produce school uniforms, corporate wear, branded apparel, embroidery, printing, hoodies, t-shirts, caps, tracksuits, socks, sweaters, shirts, trousers, dresses, and custom clothing. We also handle logo embroidery, printing jobs, bulk orders, quotations, invoices, payments, inventory, customers, production tracking, and reports.
+
+Build the entire system from scratch. Do not skip anything.
+
+SYSTEM NAME:
+PAJOY Smart Business System
+
+MAIN GOAL:
+Create a modern, secure, advanced, offline-first business system that can run as:
+1. Web app
+2. Desktop installable app later using Electron/Tauri
+3. Mobile responsive app
+4. Future Android/iOS app
+5. Future multi-branch cloud-synced system
+
+TECH STACK:
+Use a Replit-friendly full-stack setup.
+
+Preferred stack:
+- Frontend: React + Vite + TypeScript
+- Styling: Tailwind CSS
+- Backend: Node.js + Express + TypeScript
+- Database: SQLite for local/offline-first storage
+- ORM: Prisma
+- Authentication: JWT + bcrypt
+- Payments: Pesapal integration
+- File uploads: Multer
+- AI/OCR module: image upload and text extraction workflow
+- Charts: Recharts
+- Icons: Lucide React
+- Validation: Zod
+- Security: Helmet, CORS, rate limiting, input validation, audit logs
+
+PROJECT STRUCTURE:
+Create a clean monorepo:
+
+pajoy-system/
+  apps/
+    frontend/
+    backend/
+  packages/
+    shared/
+  docs/
+  README.md
+  .env.example
+
+FRONTEND REQUIREMENTS:
+Create a beautiful, modern, professional dashboard with a sky-blue PAJOY theme.
+
+Use:
+- Sky blue
+- White
+- Dark navy
+- Soft shadows
+- Rounded cards
+- Clean sidebar
+- Modern POS layout
+- Mobile responsive design
+
+FRONTEND PAGES:
+1. Login
+2. Register first admin
+3. Dashboard
+4. POS Sales
+5. Inventory
+6. Products
+7. Categories
+8. Stock Management
+9. Customers
+10. Suppliers
+11. Orders
+12. Quotations
+13. Invoices
+14. Receipts
+15. Payments
+16. Pesapal Transactions
+17. Embroidery Jobs
+18. Printing Jobs
+19. Logo/Image Uploads
+20. AI Book/Image Reader
+21. Production Tracking
+22. Expenses
+23. Staff/Users
+24. Reports
+25. Settings
+26. Company Profile
+27. Backup & Restore
+28. Audit Logs
+
+USER ROLES:
+Create role-based access control.
+
+Roles:
+- Super Admin
+- Admin
+- Cashier
+- Inventory Manager
+- Tailor/Production Staff
+- Embroidery Operator
+- Accountant
+- Viewer
+
+Permissions:
+Super Admin can do everything.
+Admin can manage business operations.
+Cashier can sell and create receipts.
+Inventory Manager can manage stock.
+Production staff can update job progress.
+Accountant can view finance and reports.
+Viewer can only view allowed pages.
+
+AUTHENTICATION:
+Implement:
+- Register first admin only if no user exists
+- Login
+- JWT access token
+- Refresh token if possible
+- bcrypt password hashing
+- Role-based middleware
+- Protected routes
+- Logout
+- Password reset placeholder
+- Change password
+- Session tracking
+- Failed login attempt logging
+- Optional 2FA placeholder for future
+
+SECURITY REQUIREMENTS:
+Make the system secure as possible.
+
+Add:
+- Helmet
+- CORS whitelist
+- Rate limiting
+- Strong password validation
+- Zod validation on all inputs
+- SQL injection prevention through Prisma
+- XSS prevention
+- File upload validation
+- Allow only safe image/pdf formats
+- Limit file sizes
+- Store uploads securely
+- Audit logs for sensitive actions
+- Never store plain passwords
+- Use environment variables
+- Do not expose API keys
+- Secure Pesapal credentials in .env
+- API error handling without leaking secrets
+- Input sanitization
+- Transaction-safe database operations
+- Backup system
+
+DATABASE MODELS:
+Create Prisma models for:
+
+User
+- id
+- name
+- email
+- phone
+- passwordHash
+- role
+- isActive
+- createdAt
+- updatedAt
+
+Customer
+- id
+- name
+- phone
+- email
+- address
+- schoolName
+- notes
+
+Supplier
+- id
+- name
+- phone
+- email
+- address
+- notes
+
+Category
+Examples:
+- School Uniforms
+- Corporate Wear
+- T-Shirts
+- Polo Shirts
+- Hoodies
+- Caps
+- Socks
+- Sweaters
+- Shirts
+- Trousers
+- Dresses
+- Tracksuits
+- Embroidery
+- Printing
+- Branding
+- Accessories
+- Custom Orders
+- Other
+
+Product
+- id
+- name
+- categoryId
+- sku
+- barcode
+- description
+- size
+- color
+- material
+- gender
+- schoolName
+- buyingPrice
+- sellingPrice
+- stockQuantity
+- reorderLevel
+- imageUrl
+- isActive
+
+StockMovement
+- id
+- productId
+- type: IN, OUT, ADJUSTMENT, RETURN
+- quantity
+- reason
+- reference
+- userId
+- createdAt
+
+Sale
+- id
+- saleNumber
+- customerId
+- subtotal
+- discount
+- tax
+- total
+- amountPaid
+- balance
+- paymentStatus
+- paymentMethod
+- cashierId
+- createdAt
+
+SaleItem
+- id
+- saleId
+- productId
+- quantity
+- unitPrice
+- total
+
+Payment
+- id
+- saleId
+- customerId
+- amount
+- method: CASH, MPESA, PESAPAL, BANK, CARD, CREDIT
+- status
+- reference
+- pesapalTrackingId
+- pesapalMerchantReference
+- createdAt
+
+Quotation
+- id
+- quotationNumber
+- customerId
+- subtotal
+- discount
+- tax
+- total
+- status
+- validUntil
+- notes
+- createdBy
+- createdAt
+
+QuotationItem
+- id
+- quotationId
+- itemName
+- description
+- quantity
+- unitPrice
+- total
+
+Invoice
+- id
+- invoiceNumber
+- customerId
+- quotationId
+- subtotal
+- discount
+- tax
+- total
+- amountPaid
+- balance
+- status
+- dueDate
+- createdAt
+
+InvoiceItem
+- id
+- invoiceId
+- itemName
+- description
+- quantity
+- unitPrice
+- total
+
+EmbroideryJob
+- id
+- jobNumber
+- customerId
+- orderId
+- logoImageUrl
+- garmentType
+- logoPosition
+- threadColors
+- stitchCount
+- quantity
+- pricePerItem
+- total
+- status: PENDING, DESIGNING, APPROVED, IN_PROGRESS, COMPLETED, DELIVERED, CANCELLED
+- assignedTo
+- dueDate
+- notes
+- createdAt
+
+PrintingJob
+- id
+- jobNumber
+- customerId
+- designImageUrl
+- printType: SCREEN_PRINTING, HEAT_PRESS, VINYL, SUBLIMATION, DTF, OTHER
+- garmentType
+- position
+- colors
+- quantity
+- pricePerItem
+- total
+- status
+- assignedTo
+- dueDate
+- notes
+
+ProductionOrder
+- id
+- orderNumber
+- customerId
+- type: UNIFORM, EMBROIDERY, PRINTING, CUSTOM_CLOTHING, BULK_ORDER
+- status
+- priority
+- startDate
+- dueDate
+- completedDate
+- notes
+
+Expense
+- id
+- title
+- category
+- amount
+- paymentMethod
+- reference
+- description
+- createdBy
+- createdAt
+
+UploadedDocument
+- id
+- fileName
+- fileType
+- fileUrl
+- purpose
+- uploadedBy
+- createdAt
+
+AIImageScan
+- id
+- imageUrl
+- extractedText
+- parsedItemsJson
+- detectedTotal
+- confidence
+- status
+- createdBy
+- createdAt
+
+AuditLog
+- id
+- userId
+- action
+- entity
+- entityId
+- oldValue
+- newValue
+- ipAddress
+- createdAt
+
+SystemSetting
+- id
+- key
+- value
+
+POS FEATURES:
+Build a full POS page:
+- Search products
+- Filter by category
+- Add to cart
+- Change quantity
+- Apply discount
+- Select customer
+- Select payment method
+- Cash payment
+- Pesapal payment
+- Credit/customer balance
+- Generate receipt
+- Reduce stock automatically
+- Warn if stock is low
+- Prevent selling unavailable stock unless admin allows
+- Print receipt layout
+- Save sale history
+
+INVENTORY FEATURES:
+- Add product
+- Edit product
+- Delete/deactivate product
+- Upload product image
+- Category management
+- Size and color tracking
+- School uniform tracking by school name
+- Stock in
+- Stock out
+- Stock adjustment
+- Low stock alerts
+- Reorder level
+- Inventory valuation
+- Product search
+- Barcode/QR placeholder
+
+CATEGORIES:
+Seed these categories:
+- School Uniforms
+- Polo Shirts
+- T-Shirts
+- Shirts
+- Trousers
+- Dresses
+- Sweaters
+- Tracksuits
+- Socks
+- Caps
+- Hoodies
+- Corporate Wear
+- Embroidery Services
+- Printing Services
+- Branding Services
+- Accessories
+- Custom Orders
+- Other
+
+EMBROIDERY MODULE:
+Create a dedicated embroidery job workflow:
+- Customer selects garment/product
+- Upload logo image
+- Preview uploaded logo
+- Choose logo position:
+  - Left chest
+  - Right chest
+  - Back
+  - Sleeve
+  - Cap front
+  - Custom
+- Add thread colors
+- Add quantity
+- Add price per item
+- Auto-calculate total
+- Assign job to embroidery operator
+- Track job status
+- Add production notes
+- Upload final finished image
+- Generate embroidery invoice
+- Generate embroidery receipt
+- Track pending/completed/delivered jobs
+
+PRINTING MODULE:
+Create a dedicated printing job workflow:
+- Upload design
+- Select print type
+- Select garment type
+- Select position
+- Quantity
+- Price per item
+- Total auto-calculated
+- Job status
+- Assigned staff
+- Due date
+- Notes
+- Invoice and receipt
+
+AI BOOK/IMAGE READER MODULE:
+This is very important.
+
+Create a module where staff can take a photo or upload an image of a handwritten book, order book, receipt, quotation, invoice, or list of items.
+
+The AI/OCR workflow should:
+1. Upload image
+2. Extract text from the image
+3. Detect item names
+4. Detect quantities
+5. Detect unit prices
+6. Detect totals
+7. Auto-calculate grand total
+8. Show extracted result for confirmation
+9. Allow staff to edit mistakes
+10. Convert the scanned result into:
+   - Quotation
+   - Invoice
+   - Sale
+   - Embroidery job
+   - Printing job
+   - Customer order
+11. Save original image and extracted result
+12. Show confidence level
+13. Mark scan as pending review, confirmed, or rejected
+
+For now, if external AI API is not available, create a clean placeholder OCR service with mock extraction and structure the code so that later I can plug in:
+- OpenAI Vision
+- Google Vision OCR
+- Tesseract OCR
+- Any AI OCR API
+
+Create service file:
+backend/src/services/aiImageReader.service.ts
+
+It should accept an uploaded image and return:
+{
+  extractedText,
+  items: [
+    { name, quantity, unitPrice, total }
+  ],
+  detectedTotal,
+  confidence
+}
+
+Also create UI page:
+AI Book Reader
+
+The UI should have:
+- Upload image button
+- Camera capture placeholder
+- Preview image
+- Extract button
+- Loading state
+- Extracted items table
+- Editable rows
+- Add/remove row
+- Auto total calculation
+- Buttons:
+  - Create Quotation
+  - Create Invoice
+  - Create Sale
+  - Create Embroidery Job
+  - Save Scan Only
+
+QUOTATION MODULE:
+- Create quotation
+- Add customer
+- Add items manually
+- Convert AI scan to quotation
+- Add discount
+- Auto total
+- Valid until date
+- Status: draft, sent, accepted, rejected, expired
+- Print/download quotation
+- Convert quotation to invoice
+- Professional PAJOY layout
+
+INVOICE MODULE:
+- Create invoice
+- Convert quotation to invoice
+- Convert sale to invoice
+- Partial payments
+- Balance tracking
+- Paid/unpaid/partial status
+- Print/download invoice
+- Professional PAJOY layout
+
+RECEIPT MODULE:
+- Generate receipt after payment
+- Include company name
+- Include customer
+- Include items
+- Include payment method
+- Include amount paid
+- Include balance
+- Include cashier
+- Include date
+- Print/download receipt
+
+PESAPAL INTEGRATION:
+Implement Pesapal payment integration fully but safely.
+
+Create:
+backend/src/services/pesapal.service.ts
+backend/src/routes/pesapal.routes.ts
+
+Use environment variables:
+PESAPAL_CONSUMER_KEY=
+PESAPAL_CONSUMER_SECRET=
+PESAPAL_BASE_URL=
+PESAPAL_IPN_ID=
+PESAPAL_CALLBACK_URL=
+PESAPAL_NOTIFICATION_URL=
+
+Support sandbox and production.
+
+Pesapal features:
+1. Get OAuth token
+2. Register IPN URL
+3. Submit order request
+4. Redirect user to Pesapal payment page
+5. Handle callback
+6. Handle IPN notification
+7. Query transaction status
+8. Update payment status in database
+9. Link Pesapal transaction to sale/invoice
+10. Store:
+   - orderTrackingId
+   - merchantReference
+   - paymentStatus
+   - paymentMethod
+   - confirmationCode
+   - amount
+11. Show payment status page in frontend
+12. Retry/check status button
+13. Secure callback handling
+14. Log Pesapal events safely
+
+Payment statuses:
+- PENDING
+- COMPLETED
+- FAILED
+- CANCELLED
+- INVALID
+
+Important:
+Do not hardcode Pesapal credentials.
+Use .env only.
+Add .env.example.
+
+REPORTS:
+Create advanced reports:
+- Daily sales
+- Weekly sales
+- Monthly sales
+- Best-selling products
+- Low stock
+- Inventory value
+- Customer balances
+- Expenses
+- Profit estimate
+- Embroidery jobs report
+- Printing jobs report
+- Pending orders
+- Completed orders
+- Payment report
+- Pesapal report
+- Cashier report
+
+DASHBOARD:
+Dashboard should show:
+- Total sales today
+- Total sales this month
+- Total inventory value
+- Low stock count
+- Pending embroidery jobs
+- Pending printing jobs
+- Pending invoices
+- Unpaid balances
+- Recent sales
+- Recent payments
+- Sales chart
+- Category sales chart
+- Production status chart
+
+CUSTOMER MANAGEMENT:
+- Add/edit customer
+- Phone number
+- Email
+- Address
+- School/company
+- Order history
+- Invoice history
+- Payment history
+- Balance
+- Notes
+
+SUPPLIER MANAGEMENT:
+- Add suppliers
+- Supplier products
+- Contacts
+- Purchase/stock-in history
+
+EXPENSE MANAGEMENT:
+- Add expense
+- Expense category
+- Amount
+- Payment method
+- Receipt upload
+- Reports
+
+STAFF MANAGEMENT:
+- Add users
+- Assign roles
+- Activate/deactivate
+- Change passwords
+- View staff activity
+- Audit logs
+
+BACKUP AND RESTORE:
+Create:
+- Export SQLite database backup
+- Import backup placeholder
+- Download backup
+- Auto backup placeholder
+- Warning before restore
+
+OFFLINE-FIRST:
+The system should work locally first using SQLite.
+Design the code so that later it can sync with PostgreSQL/cloud.
+Add comments and structure for future sync:
+- local database
+- sync queue
+- conflict resolution placeholder
+- future multi-computer sharing
+
+API ENDPOINTS:
+Create REST APIs for:
+- auth
+- users
+- customers
+- suppliers
+- categories
+- products
+- stock
+- sales
+- payments
+- quotations
+- invoices
+- embroidery
+- printing
+- production
+- expenses
+- reports
+- uploads
+- ai-image-reader
+- pesapal
+- settings
+- audit logs
+- backup
+
+VALIDATION:
+Use Zod schemas for all create/update requests.
+
+ERROR HANDLING:
+Create centralized error handler:
+- Clean API errors
+- No sensitive data leaked
+- Proper status codes
+- Validation errors
+- Auth errors
+- Payment errors
+- Upload errors
+
+LOGGING:
+Add structured logging:
+- Login attempts
+- Sales
+- Payments
+- Pesapal callbacks
+- Stock changes
+- User changes
+- Job status changes
+- Errors
+
+UI COMPONENTS:
+Create reusable components:
+- Sidebar
+- Topbar
+- StatCard
+- DataTable
+- Modal
+- FormInput
+- SelectInput
+- Button
+- Badge
+- StatusBadge
+- FileUpload
+- ImagePreview
+- ReceiptPreview
+- InvoicePreview
+- QuotationPreview
+- LoadingSpinner
+- EmptyState
+- ConfirmDialog
+
+DESIGN QUALITY:
+Make the UI look like a premium business app.
+Not plain.
+Use:
+- Dashboard cards
+- Smooth hover effects
+- Responsive layout
+- Clean forms
+- Good spacing
+- Professional printable documents
+- PAJOY branding
+
+COMPANY DETAILS:
+Use placeholders that can be edited in settings:
+Company Name: PAJOY Apparel & Branding
+Phone: 0724941099
+Location: Nairobi, Kenya
+Services:
+- School Uniforms
+- Embroidery
+- Printing
+- Branding
+- Corporate Wear
+- Custom Apparel
+
+PRINTABLE DOCUMENTS:
+Create professional printable layouts for:
+- Receipt
+- Invoice
+- Quotation
+- Job card
+- Delivery note placeholder
+
+Each should include:
+- PAJOY Apparel & Branding
+- Logo placeholder
+- Phone
+- Location
+- Document number
+- Date
+- Customer details
+- Items table
+- Total
+- Payment status
+- Footer message
+
+SEED DATA:
+Seed:
+- Admin user
+- Categories
+- Sample products
+- Sample customers
+- Sample settings
+
+README:
+Create a complete README explaining:
+- How to install
+- How to run backend
+- How to run frontend
+- How to setup .env
+- How to run Prisma migrations
+- How Pesapal works
+- How AI image reader works
+- How to build later for desktop
+- Security notes
+
+COMMANDS:
+Make sure these work:
+
+Backend:
+npm install
+npm run dev
+npm run build
+npm run prisma:migrate
+npm run prisma:seed
+
+Frontend:
+npm install
+npm run dev
+npm run build
+
+ROOT:
+npm install
+npm run dev
+
+IMPORTANT IMPLEMENTATION RULES:
+1. Do not create empty placeholder pages only.
+2. Every page should have useful UI and connect to backend where possible.
+3. Use TypeScript.
+4. Use clean code.
+5. Use proper folder structure.
+6. Add comments where future AI/payment/sync logic will be extended.
+7. Make the system secure.
+8. Make the design beautiful.
+9. Make everything practical for a real shop.
+10. Prioritize working features first, then advanced placeholders.
+11. Do not skip Pesapal.
+12. Do not skip AI image/book reader.
+13. Do not skip embroidery and printing modules.
+14. Do not skip categories.
+15. Do not skip reports.
+16. Do not skip authentication and roles.
+17. Do not skip database schema.
+18. Do not skip README.
+
+FINAL OUTPUT EXPECTED:
+Generate the full project files.
+Include all backend code, frontend code, database schema, routes, services, UI pages, components, seed data, and README.
+
+Build it as a real production-ready foundation for PAJOY Apparel & Branding.

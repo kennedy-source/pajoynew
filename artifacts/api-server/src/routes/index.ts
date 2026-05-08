@@ -1,8 +1,48 @@
 import { Router, type IRouter } from "express";
 import healthRouter from "./health";
+import authRouter from "./auth";
+import usersRouter from "./users";
+import customersRouter from "./customers";
+import suppliersRouter from "./suppliers";
+import categoriesRouter from "./categories";
+import productsRouter from "./products";
+import stockRouter from "./stock";
+import salesRouter from "./sales";
+import paymentsRouter from "./payments";
+import quotationsRouter from "./quotations";
+import invoicesRouter from "./invoices";
+import embroideryRouter from "./embroidery";
+import printingRouter from "./printing";
+import productionRouter from "./production";
+import expensesRouter from "./expenses";
+import aiScansRouter from "./ai-scans";
+import auditLogsRouter from "./audit-logs";
+import settingsRouter from "./settings";
+import dashboardRouter from "./dashboard";
+import reportsRouter from "./reports";
 
 const router: IRouter = Router();
 
 router.use(healthRouter);
+router.use("/auth", authRouter);
+router.use("/users", usersRouter);
+router.use("/customers", customersRouter);
+router.use("/suppliers", suppliersRouter);
+router.use("/categories", categoriesRouter);
+router.use("/products", productsRouter);
+router.use("/stock", stockRouter);
+router.use("/sales", salesRouter);
+router.use("/payments", paymentsRouter);
+router.use("/quotations", quotationsRouter);
+router.use("/invoices", invoicesRouter);
+router.use("/embroidery", embroideryRouter);
+router.use("/printing", printingRouter);
+router.use("/production", productionRouter);
+router.use("/expenses", expensesRouter);
+router.use("/ai-scans", aiScansRouter);
+router.use("/audit-logs", auditLogsRouter);
+router.use("/settings", settingsRouter);
+router.use("/dashboard", dashboardRouter);
+router.use("/reports", reportsRouter);
 
 export default router;
